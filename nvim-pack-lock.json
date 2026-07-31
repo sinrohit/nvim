@@ -25,6 +25,11 @@
       "rev": "154eb5ff5b96d0641307113fa385eaf0d36d9796",
       "src": "https://github.com/ellisonleao/gruvbox.nvim"
     },
+    "nivvie.nvim": {
+      "rev": "5ca4fe448f1281ddcf4fb131b159772dcb1a18d3",
+      "src": "https://github.com/comfysage/nivvie.nvim",
+      "version": "'5ca4fe448f1281ddcf4fb131b159772dcb1a18d3'"
+    },
     "nvim-lspconfig": {
       "rev": "b7b920947f21339ee41fbb38c79d6445e12900aa",
       "src": "https://github.com/neovim/nvim-lspconfig"

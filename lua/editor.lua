@@ -184,3 +184,11 @@ require("blink.cmp").setup({
 		},
 	},
 })
+
+-- Session Management
+vim.pack.add({
+	{
+		src = "https://github.com/comfysage/nivvie.nvim",
+		version = "5ca4fe448f1281ddcf4fb131b159772dcb1a18d3",
+	},
+})
