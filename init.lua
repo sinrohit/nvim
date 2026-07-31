@@ -30,3 +30,5 @@ require('vim._core.ui2').enable({
 require("ui")
 require("editor")
 require("keybindings")
+require("autocmds")
+require("terminal")
