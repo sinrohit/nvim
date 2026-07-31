@@ -54,6 +54,9 @@ vim.keymap.set("n", "<leader>gr", ":FzfLua lsp_references<cr>", { noremap = true
 vim.keymap.set("n", "<leader>cn", ":FzfLua files cwd=~/.config/nvim<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>ca", ":FzfLua files cwd=~/.config/<cr>", { noremap = true, silent = true })
 
+-- Help
+vim.pack.add({ "https://github.com/folke/which-key.nvim" })
+
 -- Diagnostics
 local function on_jump(diagnostic, bufnr)
 	if not diagnostic then
