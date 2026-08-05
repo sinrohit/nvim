@@ -6,6 +6,17 @@ vim.keymap.set("n", "<leader>e", ":Oil<cr>", { noremap = true, silent = true })
 -- LSP
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
+-- LSP progress/status popup
+vim.pack.add({ "https://github.com/j-hui/fidget.nvim" })
+require("fidget").setup({
+	notification = {
+		window = { normal_hl = "MsgArea", winblend = 100 },
+	},
+	progress = {
+		display = { done_icon = "󰗡" },
+	},
+})
+
 -- Formatter
 vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 require("conform").setup({
