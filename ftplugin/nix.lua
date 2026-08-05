@@ -4,6 +4,8 @@ vim.lsp.config("nil_ls", {
 			nix = {
 				flake = {
 					nixpkgsInputName = vim.NIL,
+					-- Don't prompt to fetch missing flake inputs on attach
+					autoArchive = false,
 				},
 			},
 		},
