@@ -29,4 +29,4 @@ require("gitsigns").setup({
 
 -- Treesitter
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
-require("nvim-treesitter").install({ "go", "lua" })
+require("nvim-treesitter").install({ "go", "lua", "c", "cpp", "nix", "rust", "markdown" })
