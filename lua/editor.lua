@@ -58,8 +58,9 @@ vim.keymap.set("n", "<leader><leader>", ":FzfLua<cr>", { noremap = true, silent 
 vim.keymap.set("n", "<leader>ff", ":FzfLua files<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>fb", ":FzfLua buffers<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>fh", ":FzfLua help_tags<cr>", { noremap = true, silent = true })
-vim.keymap.set("n", "<leader>g", ":FzfLua live_grep<cr>", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>fg", ":FzfLua live_grep<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>gr", ":FzfLua lsp_references<cr>", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>gd", ":FzfLua lsp_definitions<cr>", { noremap = true, silent = true })
 
 -- Picker for my configs
 vim.keymap.set("n", "<leader>cn", ":FzfLua files cwd=~/.config/nvim<cr>", { noremap = true, silent = true })
