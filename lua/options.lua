@@ -38,3 +38,19 @@ vim.opt.backup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.local/state/nvim/undodir"
 
 vim.g.markdown_recommended_style = 0
+
+-- System clipboard over SSH via OSC 52.
+-- Copies travel as a terminal escape sequence that Windows Terminal writes to
+-- the Windows clipboard directly - no X server / xclip / X-forwarding needed.
+local osc52 = require("vim.ui.clipboard.osc52")
+vim.g.clipboard = {
+	name = "OSC 52",
+	copy = {
+		["+"] = osc52.copy("+"),
+		["*"] = osc52.copy("*"),
+	},
+	paste = {
+		["+"] = osc52.paste("+"),
+		["*"] = osc52.paste("*"),
+	},
+}
