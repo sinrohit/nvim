@@ -206,6 +206,46 @@ require("blink.cmp").setup({
 	},
 })
 
+-- Markdown in-editor rendering
+-- Needs the `markdown` and `markdown_inline` treesitter parsers (see lua/ui.lua).
+vim.pack.add({ "https://github.com/OXY2DEV/markview.nvim" })
+local markview_presets = require("markview.presets")
+require("markview").setup({
+	-- Render in these modes; "hybrid" mode leaves the line under the cursor as
+	-- raw text so it stays editable while everything else stays rendered.
+	preview = {
+		modes = { "n", "i", "no", "c" },
+		hybrid_modes = { "i" },
+		callbacks = {
+			on_enable = function(_, win)
+				vim.wo[win].conceallevel = 2
+				vim.wo[win].concealcursor = "nc"
+			end,
+		},
+	},
+
+	markdown = {
+		headings = markview_presets.headings.glow,
+		checkboxes = markview_presets.checkboxes.nerd,
+		horizontal_rules = markview_presets.horizontal_rules.thin,
+		code_blocks = {
+			pad_amount = 1,
+		},
+		list_items = {
+			marker_minus = { add_padding = false },
+			marker_plus = { add_padding = false },
+			marker_star = { add_padding = false },
+			marker_dot = { add_padding = false },
+		},
+	},
+})
+vim.keymap.set(
+	"n",
+	"<leader>mv",
+	":Markview toggle<cr>",
+	{ noremap = true, silent = true, desc = "Toggle markdown rendering" }
+)
+
 -- Session Management
 vim.pack.add({
 	{

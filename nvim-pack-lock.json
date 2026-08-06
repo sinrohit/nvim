@@ -29,6 +29,10 @@
       "rev": "154eb5ff5b96d0641307113fa385eaf0d36d9796",
       "src": "https://github.com/ellisonleao/gruvbox.nvim"
     },
+    "markview.nvim": {
+      "rev": "2471f4097f8561a6880a0fe05ee0f21cbc82b374",
+      "src": "https://github.com/OXY2DEV/markview.nvim"
+    },
     "nivvie.nvim": {
       "rev": "5ca4fe448f1281ddcf4fb131b159772dcb1a18d3",
       "src": "https://github.com/comfysage/nivvie.nvim",
