@@ -27,3 +27,7 @@ vim.keymap.set("n", "<leader>gg", function()
 end, { noremap = true, silent = true })
 
 vim.keymap.set("n", "<c-t>", "<cmd>ToggleTerm<cr>", { noremap = true, silent = true })
+
+-- Leave terminal-insert mode -> normal mode (same as <C-\><C-n>).
+-- Double-Esc so single <Esc> still reaches TUI apps like lazygit/fzf/claude.
+vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { noremap = true, silent = true, desc = "Terminal: exit to normal mode" })
