@@ -33,3 +33,23 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "BufWinEnter", "WinEnte
 		vim.api.nvim_command("startinsert")
 	end,
 })
+
+-- Reload buffers whose file changed on disk.
+-- `autoread` (see options.lua) does the reload; these events force the check.
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+	pattern = "*",
+	callback = function()
+		if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
+			vim.cmd("checktime")
+		end
+	end,
+	desc = "Check for external file changes and reload",
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+	pattern = "*",
+	callback = function()
+		vim.notify("File changed on disk, reloaded", vim.log.levels.WARN, { title = "autoread" })
+	end,
+	desc = "Notify when a file was reloaded from disk",
+})

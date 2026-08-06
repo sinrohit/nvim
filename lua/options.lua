@@ -32,6 +32,9 @@ vim.g.have_nerd_font = true
 
 vim.opt.grepprg = "rg --vimgrep"
 
+-- reload files changed outside of neovim (paired with the checktime autocmd)
+vim.opt.autoread = true
+
 -- disabe swap, backup and undo files
 vim.opt.swapfile = false
 vim.opt.backup = false
