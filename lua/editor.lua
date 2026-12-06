@@ -27,6 +27,7 @@ require("conform").setup({
 		sh = { "shfmt" },
 		bash = { "shfmt" },
 		toml = { "taplo" },
+		zig = { "zigfmt" },
 		go = { "goimports", "gofmt" },
 		-- You can also customize some of the format options for the filetype
 		rust = { "rustfmt", lsp_format = "fallback" },
