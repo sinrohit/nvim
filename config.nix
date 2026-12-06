@@ -65,4 +65,34 @@
       ))
     ];
   };
+
+  # Appended to vim.env.PATH so per-project devShells take precedence.
+  extraBinPath = with pkgs; [
+    # Core CLI tools
+    ripgrep
+    fzf
+    fd
+    bat
+    lazygit
+    git
+
+    # Language servers
+    clang-tools # clangd
+    gopls
+    nil # nil_ls
+    rust-analyzer
+    zls
+
+    # Formatters
+    stylua
+    nixfmt
+    shfmt
+    taplo
+    zig # zigfmt
+    go # gofmt
+    gotools # goimports
+    rustfmt
+    ruff # ruff_format
+    codespell
+  ];
 }
