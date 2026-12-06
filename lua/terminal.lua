@@ -1,7 +1,3 @@
-vim.pack.add({
-	{ src = "https://github.com/akinsho/toggleterm.nvim" },
-})
-
 require("toggleterm").setup({
 	hide_numbers = true,
 	shade_filetypes = {},

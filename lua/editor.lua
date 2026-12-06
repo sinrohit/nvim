@@ -1,13 +1,8 @@
 -- File explorer
-vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
 require("oil").setup()
 vim.keymap.set("n", "<leader>e", ":Oil<cr>", { noremap = true, silent = true })
 
--- LSP
-vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
-
 -- LSP progress/status popup
-vim.pack.add({ "https://github.com/j-hui/fidget.nvim" })
 require("fidget").setup({
 	notification = {
 		window = { normal_hl = "MsgArea", winblend = 100 },
@@ -18,7 +13,6 @@ require("fidget").setup({
 })
 
 -- Formatter
-vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
@@ -54,7 +48,6 @@ require("conform").setup({
 })
 
 -- Picker
-vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
 vim.keymap.set("n", "<leader><leader>", ":FzfLua<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>ff", ":FzfLua files<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>fb", ":FzfLua buffers<cr>", { noremap = true, silent = true })
@@ -68,9 +61,6 @@ vim.keymap.set("n", "<leader>fD", ":FzfLua diagnostics_workspace<cr>", { noremap
 -- Picker for my configs
 vim.keymap.set("n", "<leader>cn", ":FzfLua files cwd=~/.config/nvim<cr>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>ca", ":FzfLua files cwd=~/.config/<cr>", { noremap = true, silent = true })
-
--- Help
-vim.pack.add({ "https://github.com/folke/which-key.nvim" })
 
 -- Diagnostics
 local function on_jump(diagnostic, bufnr)
@@ -86,10 +76,6 @@ local function on_jump(diagnostic, bufnr)
 end
 vim.diagnostic.config({ jump = { on_jump = on_jump } })
 
--- Plugin management
-vim.keymap.set("n", "<leader>up", function()
-	vim.pack.update()
-end, { noremap = true, silent = true })
 -- Autocompletion
 -- NOTE: in-built autocompletion
 -- vim.autocomplete = true
@@ -128,21 +114,7 @@ end, { noremap = true, silent = true })
 -- 	end,
 -- })
 
-vim.pack.add({
-	{
-		src = "https://github.com/saghen/blink.cmp",
-		opts_extend = { "sources.default" },
-		version = "v1",
-	},
-})
 require("blink.cmp").setup({
-	-- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-	-- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-	-- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
-	--
-	-- See the fuzzy documentation for more information
-	fuzzy = { implementation = "lua" },
-
 	-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
 	-- 'super-tab' for mappings similar to vscode (tab to accept)
 	-- 'enter' for enter to accept
@@ -208,8 +180,7 @@ require("blink.cmp").setup({
 })
 
 -- Markdown in-editor rendering
--- Needs the `markdown` and `markdown_inline` treesitter parsers (see lua/ui.lua).
-vim.pack.add({ "https://github.com/OXY2DEV/markview.nvim" })
+-- Treesitter parsers (`markdown`, `markdown_inline`) are provided via config.nix.
 local markview_presets = require("markview.presets")
 require("markview").setup({
 	-- Render in these modes; "hybrid" mode leaves the line under the cursor as
@@ -246,11 +217,3 @@ vim.keymap.set(
 	":Markview toggle<cr>",
 	{ noremap = true, silent = true, desc = "Toggle markdown rendering" }
 )
-
--- Session Management
-vim.pack.add({
-	{
-		src = "https://github.com/comfysage/nivvie.nvim",
-		version = "5ca4fe448f1281ddcf4fb131b159772dcb1a18d3",
-	},
-})
