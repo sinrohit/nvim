@@ -18,7 +18,7 @@
           ./ftplugin
         ];
       };
-      impure = "~/Desktop/nvim";
+      impure = "~/.config/nvim";
     };
 
     start = with pkgs.vimPlugins; [

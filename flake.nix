@@ -2,7 +2,7 @@
   description = "Neovim configuration wrapped with mnw";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/master";
     mnw.url = "github:Gerg-L/mnw";
 
     # Plugins not in nixpkgs
@@ -15,23 +15,24 @@
   outputs =
     { nixpkgs, mnw, ... }@inputs:
     {
-      packages = nixpkgs.lib.genAttrs
-        [
-          "aarch64-darwin"
-          "x86_64-darwin"
-          "aarch64-linux"
-          "x86_64-linux"
-        ]
-        (
-          system:
-          let
-            pkgs = nixpkgs.legacyPackages.${system};
-            neovim = mnw.lib.wrap { inherit pkgs inputs; } ./config.nix;
-          in
-          {
-            default = neovim;
-            devMode = neovim.devMode;
-          }
-        );
+      packages =
+        nixpkgs.lib.genAttrs
+          [
+            "aarch64-darwin"
+            "x86_64-darwin"
+            "aarch64-linux"
+            "x86_64-linux"
+          ]
+          (
+            system:
+            let
+              pkgs = nixpkgs.legacyPackages.${system};
+              neovim = mnw.lib.wrap { inherit pkgs inputs; } ./config.nix;
+            in
+            {
+              default = neovim;
+              devMode = neovim.devMode;
+            }
+          );
     };
 }
