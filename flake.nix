@@ -10,6 +10,10 @@
       url = "github:comfysage/nivvie.nvim/5ca4fe448f1281ddcf4fb131b159772dcb1a18d3";
       flake = false;
     };
+    prime99 = {
+      url = "github:ThePrimeagen/99";
+      flake = false;
+    };
   };
 
   outputs =
@@ -26,7 +30,10 @@
           (
             system:
             let
-              pkgs = nixpkgs.legacyPackages.${system};
+              pkgs = import nixpkgs {
+                inherit system;
+                config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "antigravity-cli";
+              };
               neovim = mnw.lib.wrap { inherit pkgs inputs; } ./config.nix;
             in
             {
