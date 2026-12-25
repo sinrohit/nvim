@@ -22,9 +22,9 @@ inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
 
 ## Layout
 
-- `flake.nix` — flake inputs (`nixpkgs` on `master` for Neovim 0.13, `mnw`, `nivvie.nvim`) and package outputs (`default`, `devMode`)
+- `flake.nix` — flake inputs (`nixpkgs` on `master` for Neovim 0.13, `mnw`, `nivvie.nvim`, `99`) and package outputs (`default`, `devMode`)
 - `config.nix` — plugins, prebuilt Treesitter grammars, and `extraBinPath` tools
-- `lua/` — core config (`config.lua`, `options.lua`, `ui.lua`, `editor.lua`, `keybindings.lua`, `autocmds.lua`, `terminal.lua`)
+- `lua/` — core config (`config.lua`, `options.lua`, `ui.lua`, `editor.lua`, `keybindings.lua`, `autocmds.lua`, `terminal.lua`, `ai.lua`)
 - `ftplugin/` — per-language LSP and Treesitter setup (`c`, `cpp`, `objc`, `objcpp`, `go`, `nix`, `rust`, `zig`, `gitcommit`)
 
 ## Keymaps (`<leader>` = `Space`)
@@ -38,6 +38,10 @@ inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
 | `<leader>fd` / `<leader>fD` | Document / workspace diagnostics |
 | `<leader>gg` / `<C-t>` | Lazygit / ToggleTerm (`<Esc><Esc>` exits terminal mode) |
 | `<leader>mv` | Toggle Markview markdown rendering |
+| `<leader>9a` | Toggle interactive `agy` float |
+| `<leader>9v` / `<leader>9s` / `<leader>9x` | 99 visual prompt / search / stop requests (uses `agy`) |
+| `<leader>9o` / `<leader>9l` | 99 open last result / view logs |
+| `<leader>9m` / `<leader>9p` | 99 select model / provider (fzf-lua) |
 | `<leader>y` / `<leader>p` | Yank / paste system clipboard (OSC 52) |
 
 ## Notes
