@@ -26,6 +26,7 @@
       tokyonight-nvim
       nvim-web-devicons
       bufferline-nvim
+      lualine-nvim
       gitsigns-nvim
       fidget-nvim
       which-key-nvim

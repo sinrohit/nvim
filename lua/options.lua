@@ -24,8 +24,13 @@ vim.opt.softtabstop = 0
 vim.opt.expandtab = true
 vim.opt.smartindent = true
 
--- Enable break indent
+-- Enable break indent & column guide
 vim.opt.breakindent = true
+vim.opt.linebreak = true
+vim.opt.colorcolumn = "100"
+
+-- Statusline handles mode display
+vim.opt.showmode = false
 
 -- nice font icons or something
 vim.g.have_nerd_font = true
