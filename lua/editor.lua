@@ -1,6 +1,6 @@
--- File explorer
-require("oil").setup()
-vim.keymap.set("n", "<leader>e", ":Oil<cr>", { noremap = true, silent = true })
+-- File explorer (keep Oil on `-`, let snacks.explorer handle `nvim .` and `<leader>e`)
+require("oil").setup({ default_file_explorer = false })
+vim.keymap.set("n", "-", "<cmd>Oil<cr>", { noremap = true, silent = true, desc = "Oil file explorer" })
 
 -- LSP progress/status popup
 require("fidget").setup({

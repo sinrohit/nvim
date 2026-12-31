@@ -27,10 +27,15 @@
       nvim-web-devicons
       bufferline-nvim
       lualine-nvim
+      noice-nvim
+      nui-nvim
+      snacks-nvim
       gitsigns-nvim
       fidget-nvim
       which-key-nvim
       markview-nvim
+      todo-comments-nvim
+      plenary-nvim
 
       # Navigation, terminal & editing
       oil-nvim
@@ -55,6 +60,7 @@
       # Treesitter with prebuilt grammars
       (nvim-treesitter.withPlugins (
         p: with p; [
+          bash
           c
           cpp
           go
@@ -64,7 +70,10 @@
           markdown_inline
           nix
           objc
+          regex
           rust
+          vim
+          vimdoc
           zig
         ]
       ))
