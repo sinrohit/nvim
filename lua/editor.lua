@@ -1,3 +1,29 @@
+-- Editing ergonomics
+require("mini.pairs").setup()
+require("mini.ai").setup()
+
+-- Fast jump motions
+require("flash").setup()
+vim.keymap.set({ "n", "x", "o" }, "s", function()
+	require("flash").jump()
+end, { desc = "Flash jump" })
+vim.keymap.set({ "n", "x", "o" }, "S", function()
+	require("flash").treesitter()
+end, { desc = "Flash treesitter" })
+
+-- Project-wide search and replace
+require("grug-far").setup()
+vim.keymap.set({ "n", "v" }, "<leader>sr", function()
+	require("grug-far").open()
+end, { desc = "Search and replace (grug-far)" })
+
+-- Diagnostics / quickfix / references panel
+require("trouble").setup()
+vim.keymap.set("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (Trouble)" })
+vim.keymap.set("n", "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Buffer diagnostics (Trouble)" })
+vim.keymap.set("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "Quickfix list (Trouble)" })
+vim.keymap.set("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>", { desc = "Location list (Trouble)" })
+
 -- File explorer (keep Oil on `-`, let snacks.explorer handle `nvim .` and `<leader>e`)
 require("oil").setup({ default_file_explorer = false })
 vim.keymap.set("n", "-", "<cmd>Oil<cr>", { noremap = true, silent = true, desc = "Oil file explorer" })

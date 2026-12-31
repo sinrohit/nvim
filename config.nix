@@ -42,10 +42,16 @@
       fzf-lua
       toggleterm-nvim
       conform-nvim
+      flash-nvim
+      grug-far-nvim
+      trouble-nvim
+      mini-pairs
+      mini-ai
 
       # LSP & completion
       nvim-lspconfig
       blink-cmp
+      friendly-snippets
 
       # Session management & AI agent
       {
