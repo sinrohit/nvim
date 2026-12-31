@@ -25,15 +25,21 @@ inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
 - `flake.nix` — flake inputs (`nixpkgs` on `master` for Neovim 0.13, `mnw`, `nivvie.nvim`, `99`) and package outputs (`default`, `devMode`)
 - `config.nix` — plugins, prebuilt Treesitter grammars, and `extraBinPath` tools
 - `lua/` — core config (`config.lua`, `options.lua`, `ui.lua`, `editor.lua`, `keybindings.lua`, `autocmds.lua`, `terminal.lua`, `ai.lua`)
-- `ftplugin/` — per-language LSP and Treesitter setup (`c`, `cpp`, `objc`, `objcpp`, `go`, `nix`, `rust`, `zig`, `gitcommit`)
+- `ftplugin/` — per-language LSP and Treesitter setup (`c`, `cpp`, `objc`, `objcpp`, `go`, `lua`, `nix`, `rust`, `zig`, `gitcommit`)
 
 ## Keymaps (`<leader>` = `Space`)
 
 | Key | Action |
 | :--- | :--- |
-| `<leader>e` | Oil file explorer |
+| `<leader>e` / `-` | Snacks sidebar explorer / Oil file explorer |
 | `<leader><leader>` | fzf-lua picker menu |
-| `<leader>ff` / `<leader>fg` / `<leader>fb` | Find files / live grep / buffers |
+| `<leader>ff` / `<leader>fg` / `<leader>fb` / `<leader>ft` | Find files / live grep / buffers / todos |
+| `<leader>sr` | Project search and replace (grug-far) |
+| `s` / `S` | Flash jump / Flash Treesitter select |
+| `<leader>xx` / `<leader>xX` / `<leader>xq` / `<leader>xl` | Diagnostics / buffer diagnostics / quickfix / loclist (Trouble) |
+| `]]` / `[[` | Next / previous LSP word reference |
+| `]t` / `[t` | Next / previous TODO comment |
+| `<leader>un` | Dismiss notifications |
 | `<leader>gd` / `<leader>gr` | LSP definitions / references |
 | `<leader>fd` / `<leader>fD` | Document / workspace diagnostics |
 | `<leader>gg` / `<C-t>` | Lazygit / ToggleTerm (`<Esc><Esc>` exits terminal mode) |
