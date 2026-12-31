@@ -1,3 +1,11 @@
+-- Neovim Lua API completions for lua_ls
+require("lazydev").setup({
+	library = {
+		{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+		{ path = "snacks.nvim", words = { "Snacks" } },
+	},
+})
+
 -- Editing ergonomics
 require("mini.pairs").setup()
 require("mini.ai").setup()
@@ -194,7 +202,13 @@ require("blink.cmp").setup({
 	-- Default list of enabled providers defined so that you can extend it
 	-- elsewhere in your config, without redefining it, due to `opts_extend`
 	sources = {
+		default = { "lazydev", "lsp", "path", "snippets", "buffer" },
 		providers = {
+			lazydev = {
+				name = "LazyDev",
+				module = "lazydev.integrations.blink",
+				score_offset = 100,
+			},
 			buffer = { enabled = true },
 			cmdline = { enabled = false },
 			lsp = { enabled = true },

@@ -50,6 +50,7 @@
 
       # LSP & completion
       nvim-lspconfig
+      lazydev-nvim
       blink-cmp
       friendly-snippets
 
@@ -100,6 +101,7 @@
       # Language servers
       clang-tools # clangd
       gopls
+      lua-language-server # lua_ls
       nil # nil_ls
       rust-analyzer
       zls
